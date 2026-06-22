@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Cờ Caro</string>
+
+    <string name="new_game">Ván mới</string>
+    <string name="undo">Đi lại</string>
+    <string name="menu">Tùy chọn</string>
+
+    <string name="turn_x">Lượt: X</string>
+    <string name="turn_o">Lượt: O</string>
+    <string name="win_x">X thắng!</string>
+    <string name="win_o">O thắng!</string>
+    <string name="draw">Hòa cờ!</string>
+    <string name="ai_thinking">Máy đang nghĩ…</string>
+
+    <string name="mode_ai">Chế độ: Đấu với Máy</string>
+    <string name="mode_pvp">Chế độ: 2 Người</string>
+
+    <string name="opt_mode">Chế độ chơi</string>
+    <string name="opt_mode_ai">Đấu với Máy</string>
+    <string name="opt_mode_pvp">2 Người (cùng máy)</string>
+
+    <string name="opt_level">Độ khó của Máy</string>
+    <string name="lvl_easy">Dễ</string>
+    <string name="lvl_medium">Vừa</string>
+    <string name="lvl_hard">Khó</string>
+
+    <string name="opt_first">Ai đi trước</string>
+    <string name="first_human">Tôi (X) đi trước</string>
+    <string name="first_ai">Máy (X) đi trước</string>
+
+    <string name="opt_size">Cỡ bàn cờ</string>
+
+    <string name="opt_rule">Luật chặn 2 đầu</string>
+    <string name="rule_on">Bật (5 quân bị chặn 2 đầu không thắng)</string>
+    <string name="rule_off">Tắt (đủ 5 quân là thắng)</string>
+
+    <string name="cancel">Đóng</string>
+</resources>

@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+
+    <!-- Grid (2x2) -->
+    <path android:strokeColor="#000000" android:strokeWidth="3"
+        android:pathData="M30,30 H78 M30,54 H78 M30,78 H78 M30,30 V78 M54,30 V78 M78,30 V78" />
+
+    <!-- X in top-left cell -->
+    <path android:strokeColor="#000000" android:strokeWidth="4" android:strokeLineCap="round"
+        android:pathData="M36,36 L48,48 M48,36 L36,48" />
+
+    <!-- O in bottom-right cell -->
+    <path android:strokeColor="#000000" android:strokeWidth="4"
+        android:pathData="M66,57 a9,9 0 1 0 0.01,0" />
+</vector>
