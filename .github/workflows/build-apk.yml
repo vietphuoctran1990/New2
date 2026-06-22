@@ -5,6 +5,9 @@ on:
     branches: [ "**" ]
   workflow_dispatch:
 
+permissions:
+  contents: write
+
 jobs:
   build:
     runs-on: ubuntu-latest
@@ -27,9 +30,31 @@ jobs:
       - name: Build debug APK
         run: ./gradlew assembleDebug --no-daemon --stacktrace
 
+      - name: Rename APK
+        run: cp app/build/outputs/apk/debug/app-debug.apk CoCaro-v1.0.apk
+
       - name: Upload APK artifact
         uses: actions/upload-artifact@v4
         with:
           name: caro-debug-apk
-          path: app/build/outputs/apk/debug/app-debug.apk
+          path: CoCaro-v1.0.apk
           if-no-files-found: error
+
+      - name: Publish GitHub Release with APK
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: v1.0
+          name: "Cờ Caro v1.0"
+          body: |
+            ## Cờ Caro (Gomoku) cho máy đọc sách e-ink
+
+            APK tối ưu cho **Likebook Mars** (Android 8.0, màn 7.8" e-ink).
+
+            ### Cài đặt
+            1. Tải file **`CoCaro-v1.0.apk`** ở mục Assets bên dưới.
+            2. Chép vào máy đọc sách rồi mở để cài.
+            3. Bật *Cài đặt từ nguồn không xác định / Unknown sources* nếu được hỏi.
+
+            Yêu cầu: Android 8.0 (API 26) trở lên.
+          files: CoCaro-v1.0.apk
+          fail_on_unmatched_files: true
