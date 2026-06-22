@@ -25,7 +25,6 @@ public class GomokuView extends View {
 
     private final Paint gridPaint = new Paint(Paint.ANTI_ALIAS_FLAG);
     private final Paint stonePaint = new Paint(Paint.ANTI_ALIAS_FLAG);
-    private final Paint dotPaint = new Paint(Paint.ANTI_ALIAS_FLAG);
     private final Paint lastPaint = new Paint(Paint.ANTI_ALIAS_FLAG);
 
     private float cell;       // distance between grid lines
@@ -45,9 +44,6 @@ public class GomokuView extends View {
         stonePaint.setColor(Color.BLACK);
         stonePaint.setStyle(Paint.Style.STROKE);
         stonePaint.setStrokeCap(Paint.Cap.ROUND);
-
-        dotPaint.setColor(Color.BLACK);
-        dotPaint.setStyle(Paint.Style.FILL);
 
         lastPaint.setColor(Color.BLACK);
         lastPaint.setStyle(Paint.Style.STROKE);
@@ -75,7 +71,8 @@ public class GomokuView extends View {
         if (game == null) return;
         float margin = s * 0.04f;
         boardPx = (int) (s - 2 * margin);
-        cell = boardPx / (float) (game.size - 1);
+        // Pieces are placed inside the squares, so the board has `size` cells.
+        cell = boardPx / (float) game.size;
         originX = margin;
         originY = margin;
 
@@ -88,31 +85,25 @@ public class GomokuView extends View {
         if (cell <= 0) computeMetrics(Math.min(getWidth(), getHeight()));
 
         int n = game.size;
+        float boardEnd = n * cell;
 
-        // Grid lines.
-        for (int i = 0; i < n; i++) {
+        // Grid lines: n cells -> n + 1 lines. Pieces go inside the squares.
+        for (int i = 0; i <= n; i++) {
             float p = originX + i * cell;
             canvas.drawLine(originX, originY + i * cell,
-                    originX + (n - 1) * cell, originY + i * cell, gridPaint);
+                    originX + boardEnd, originY + i * cell, gridPaint);
             canvas.drawLine(p, originY,
-                    p, originY + (n - 1) * cell, gridPaint);
+                    p, originY + boardEnd, gridPaint);
         }
 
-        // Star points (purely decorative, helps orientation like a real board).
-        drawStar(canvas, n, 3, 3);
-        drawStar(canvas, n, 3, n - 4);
-        drawStar(canvas, n, n - 4, 3);
-        drawStar(canvas, n, n - 4, n - 4);
-        drawStar(canvas, n, n / 2, n / 2);
-
-        // Stones.
-        float r = cell * 0.38f;
+        // Stones, drawn at the centre of each square.
+        float r = cell * 0.34f;
         for (int row = 0; row < n; row++) {
             for (int col = 0; col < n; col++) {
                 int v = game.board[row][col];
                 if (v == GameLogic.EMPTY) continue;
-                float cx = originX + col * cell;
-                float cy = originY + row * cell;
+                float cx = originX + (col + 0.5f) * cell;
+                float cy = originY + (row + 0.5f) * cell;
                 if (v == GameLogic.X) {
                     canvas.drawLine(cx - r, cy - r, cx + r, cy + r, stonePaint);
                     canvas.drawLine(cx + r, cy - r, cx - r, cy + r, stonePaint);
@@ -122,20 +113,14 @@ public class GomokuView extends View {
             }
         }
 
-        // Mark the last move with a small square outline.
+        // Mark the last move by shading its square's border.
         if (game.lastR >= 0) {
-            float cx = originX + game.lastC * cell;
-            float cy = originY + game.lastR * cell;
-            float h = r * 1.35f;
-            canvas.drawRect(cx - h, cy - h, cx + h, cy + h, lastPaint);
+            float left = originX + game.lastC * cell;
+            float top = originY + game.lastR * cell;
+            float inset = cell * 0.10f;
+            canvas.drawRect(left + inset, top + inset,
+                    left + cell - inset, top + cell - inset, lastPaint);
         }
-    }
-
-    private void drawStar(Canvas canvas, int n, int row, int col) {
-        if (n < 9) return;
-        float cx = originX + col * cell;
-        float cy = originY + row * cell;
-        canvas.drawCircle(cx, cy, Math.max(3f, cell * 0.06f), dotPaint);
     }
 
     @Override
@@ -144,8 +129,8 @@ public class GomokuView extends View {
         if (event.getAction() != MotionEvent.ACTION_DOWN) return true;
 
         float x = event.getX(), y = event.getY();
-        int col = Math.round((x - originX) / cell);
-        int row = Math.round((y - originY) / cell);
+        int col = (int) Math.floor((x - originX) / cell);
+        int row = (int) Math.floor((y - originY) / cell);
         if (game.inBounds(row, col)) {
             listener.onCellTouched(row, col);
         }
